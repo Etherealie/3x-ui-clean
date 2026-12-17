@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from 'vitest';
+
 import SponsorSlot from '@/components/sponsor/SponsorSlot';
 import { useSponsorsQuery } from '@/api/queries/useSponsorsQuery';
-
 import { SPONSOR_DISMISS_MS, dismissSponsor, isSponsorDismissed, pickLocale } from '@/lib/sponsors';
 
 afterEach(() => {
@@ -47,7 +47,6 @@ describe('sponsor dismissal', () => {
     expect(isSponsorDismissed('acme', 'login', t0)).toBe(false);
   });
 });
-
 
 describe('Clean sponsor policy', () => {
   test('all paid slots render nothing', () => {
