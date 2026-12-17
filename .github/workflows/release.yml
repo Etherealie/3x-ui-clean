@@ -7,11 +7,12 @@ on:
         description: 'Publish a new stable Clean release from main after successful builds'
         type: boolean
         default: false
-  # Only main (dev channel) and version tags ship binaries; build any other
-  # branch on demand via workflow_dispatch.
+  # Build the Clean development branch for validation only; publishing remains
+  # restricted to main or explicit version tags.
   push:
     branches:
       - main
+      - clean/v1
     tags:
       - "v*.*.*"
     paths:
