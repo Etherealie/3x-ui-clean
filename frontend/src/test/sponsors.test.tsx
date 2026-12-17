@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, test } from 'vitest';
+import SponsorSlot from '@/components/sponsor/SponsorSlot';
+import { useSponsorsQuery } from '@/api/queries/useSponsorsQuery';
 
 import { SPONSOR_DISMISS_MS, dismissSponsor, isSponsorDismissed, pickLocale } from '@/lib/sponsors';
 
@@ -43,5 +45,18 @@ describe('sponsor dismissal', () => {
   test('corrupt storage is treated as nothing dismissed', () => {
     localStorage.setItem('xui.sponsor.dismissed', 'not json');
     expect(isSponsorDismissed('acme', 'login', t0)).toBe(false);
+  });
+});
+
+
+describe('Clean sponsor policy', () => {
+  test('all paid slots render nothing', () => {
+    for (const slot of ['login', 'dashboard', 'page'] as const) {
+      expect(SponsorSlot({ slot })).toBeNull();
+    }
+  });
+
+  test('sponsor data is empty without querying the network', () => {
+    expect(useSponsorsQuery()).toEqual({ data: { sponsors: [] }, fetched: true });
   });
 });
